@@ -1,0 +1,16 @@
+body {
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #25164f, #000000);
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-top: 20px;
+    font-family: cursive;
+}
+
+#file {
+    color: white;
+    font-family: cursive;
+}
+
