@@ -6,4 +6,5 @@
 
 Visualizes music by allowing you to upload your own music file.
 
-<img width="1112" height="647" alt="image" src="https://github.com/user-attachments/assets/d61507fc-d598-45d9-ae65-f032717e7d7e" />
+<img width="1457" height="947" alt="image" src="https://github.com/user-attachments/assets/840b0a57-e0e0-4222-9eaf-536cf723d037" />
+
