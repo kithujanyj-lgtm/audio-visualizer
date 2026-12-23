@@ -11,7 +11,7 @@
     <h1>⋆⋅Audio Visualizer⋆</h1>
     <input type="file" id="file" accept="audio/*">
     <br>
- <canvas id="canvas" width="800" height="300"></canvas>
+ <canvas id="canvas" width="1400" height="600"></canvas>
  <br>
   <audio id="audio" controls></audio>
     </center>
@@ -46,11 +46,11 @@ audio.onplay = () => { // upon playing the song
         source.connect(analyzer); // connect analyzer to the audio 
         analyzer.connect(audioCtx.destination); // send to your speakers
 
-        analyzer.fftSize = 256; // scary fast fourier transform, the math that lets this happen
+        analyzer.fftSize = 256; 
 
         analyzer.smoothingTimeConstant = 0.8;
 
-        data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
+       data = new Uint8Array(analyzer.fftSize);
 
         draw();
     }
@@ -60,33 +60,46 @@ audio.onplay = () => { // upon playing the song
 //visualizer
 
 function draw() {
-    
+
     requestAnimationFrame(draw);
 
     if (!analyzer) return;
 
-    analyzer.getByteFrequencyData(data);
+    analyzer.getByteTimeDomainData(data);
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    const barWidth = canvas.width / data.length; 
+    ctx.beginPath();
 
-    for (let i = 0; i < data.length; i++) { 
-        const height = (data[i] / 355) * canvas.height;
+    const sliceWidth = canvas.width / data.length;
+    let x = 0;
 
- ctx.fillStyle = `hsl(220, 100%, ${20 + (i / data.length * 40)}%)`;
+    for (let i = 0; i < data.length; i++) {
+        const v = data[i] / 128;
+        const y = (v * canvas.height) / 2;
 
+        if (i === 0) {
+            ctx.moveTo(x, y);
+        } else {
+            ctx.lineTo(x, y);
+        }
 
-        ctx.fillRect(
-            i * barWidth,
-            canvas.height - height,
-            barWidth - 1,
-            height
-        ); 
+        x += sliceWidth;
     }
+
+    ctx.strokeStyle = "#a78bfa";
+    ctx.lineWidth = 6;
+    ctx.shadowBlur = 7;
+    ctx.shadowColor = "#59369c";
+
+    ctx.stroke();
+
+    ctx.shadowBlur = 0;
 }
+document.addEventListener("mousemove", (e) => {
+    document.body.style.setProperty("--x", e.clientX + "px");
 
-
+});
 
     </script>
 </body>
