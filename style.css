@@ -14,3 +14,34 @@ h1 {
     font-family: cursive;
 }
 
+.scroller {
+  width: 300px;
+  height: 100px;
+  overflow-y: scroll;
+  scrollbar-color: #000077 #4828c9;
+}
+
+
+audio {
+    width: 550px;
+    height: 50px;
+    border-radius: 30px;
+    margin: 20px;
+    c
+   
+}
+
+audio::-webkit-media-controls-panel {
+    background: #17143b;
+}
+
+
+audio::-webkit-media-controls-play-button {
+    background-color: #a78bfa;
+    border-radius: 60%;
+}
+
+audio::-webkit-media-controls-mute-button {
+    background-color: #a78bfa;
+    border-radius: 50%;
+}
